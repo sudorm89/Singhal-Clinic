@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-hero" id="top">
+  <div class="wrap page-hero-grid">
+    <div>
+      <div class="section-kicker"><span>04</span> PATIENT FEEDBACK</div>
+      <h1>Real experiences, <em>shared on Google.</em></h1>
+      <p class="page-lede">Read patient feedback on Singhal Clinic's Google profile, where each review stays with its author, date and original context.</p>
+      <div class="page-actions">
+        <a class="button button-dark" href="{{ clinic.google_listing_url }}" target="_blank" rel="noopener">Read Google reviews <span>↗</span></a>
+        <a class="button button-light" href="{{ clinic.google_review_url }}" target="_blank" rel="noopener">Write an honest review <span>↗</span></a>
+      </div>
+    </div>
+    <aside class="page-hero-stat review-stat">
+      <span>GOOGLE LISTING</span>
+      <strong>{{ clinic.rating }}<i>★</i></strong>
+      <small>Open Google for the current rating and review count</small>
+      <div class="stat-stars" aria-hidden="true">★★★★★</div>
+    </aside>
+  </div>
+</section>
+
+<section class="google-review-feed">
+  <div class="wrap">
+    <div class="content-heading">
+      <span>LIVE GOOGLE REVIEWS</span>
+      <h2>Reviews from the clinic's <em>Google profile.</em></h2>
+      <p>Google's review card keeps the author and review context attached to the original listing.</p>
+    </div>
+    {% if maps_api_key %}
+    <div class="google-review-widget">
+      <gmp-place-details>
+        <gmp-place-details-place-request place="ChIJYaRhCDgBDTkRKOWW7H1-EXk"></gmp-place-details-place-request>
+        <gmp-place-name></gmp-place-name>
+        <gmp-place-rating></gmp-place-rating>
+        <gmp-place-reviews></gmp-place-reviews>
+      </gmp-place-details>
+    </div>
+    <script async src="https://maps.googleapis.com/maps/api/js?key={{ maps_api_key|urlencode }}&amp;libraries=places&amp;v=beta"></script>
+    {% else %}
+    <div class="google-review-key-note">
+      <div><strong>Live Google reviews need Google Maps setup.</strong><p>Add the API key to <code>google_maps_api_key.txt</code> beside <code>main.py</code>, then restart the site. The review cards will load here from Google.</p></div>
+      <a class="button button-dark" href="{{ clinic.google_listing_url }}" target="_blank" rel="noopener">Read reviews on Google <span>↗</span></a>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="content-section">
+  <div class="wrap reviews-page-content">
+    <div class="reviews-summary">
+      <span class="review-stars" aria-hidden="true">★★★★★</span>
+      <h2>Feedback in its original place.</h2>
+      <p>Google shows the latest reviews directly on the clinic profile. Open it to read the full feedback and check when it was posted.</p>
+      <a class="text-link" href="{{ clinic.google_listing_url }}" target="_blank" rel="noopener">See Singhal Clinic on Google Maps ↗</a>
+    </div>
+    <div class="review-principle">
+      <span>SHARE YOUR EXPERIENCE</span>
+      <div class="principle-mark" aria-hidden="true">✳</div>
+      <h3>Your honest feedback helps.</h3>
+      <p>If you have visited the clinic, share your genuine experience, whether it was positive, mixed or negative. Google will ask you to sign in.</p>
+      <a class="text-link" href="{{ clinic.google_review_url }}" target="_blank" rel="noopener">Write a Google review ↗</a>
+    </div>
+  </div>
+</section>
+
+<section class="review-howto">
+  <div class="wrap">
+    <div class="content-heading">
+      <span>READ OR SHARE FEEDBACK</span>
+      <h2>Patient reviews, <em>in their own words.</em></h2>
+      <p>Use Google to read or post a review. This page does not publish copied or sample patient comments.</p>
+    </div>
+    <div class="review-steps">
+      <article><span>01</span><h3>Read the clinic profile</h3><p>Open the Singhal Clinic listing and check the latest rating and feedback.</p></article>
+      <article><span>02</span><h3>Share an honest review</h3><p>Anyone who has visited can describe their own experience on Google.</p></article>
+      <article><span>03</span><h3>Keep it personal</h3><p>Please avoid sharing private medical details in a public review.</p></article>
+    </div>
+    <div class="review-trust-note"><strong>Every genuine experience matters.</strong><span>Patients are not asked to leave only positive feedback.</span></div>
+  </div>
+</section>
+
+<section class="review-cta"><div class="wrap simple-cta-inner"><div><span>YOUR VISIT MATTERS</span><h2>Speak with the clinic.</h2></div><a class="button button-cream" href="{{ url_for('contact') }}">Contact, timings &amp; appointment enquiry <span>↗</span></a></div></section>
+{% endblock %}
